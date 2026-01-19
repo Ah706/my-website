@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CV | Abdalmohsen Alsharif</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg:#f4f6f8; --card:#fff; --text:#222; --primary:#1e3a8a;
+}
+.dark {
+  --bg:#0f172a; --card:#1e293b; --text:#e5e7eb; --primary:#38bdf8;
+}
+body {
+  font-family: Arial, sans-serif;
+  background:var(--bg);
+  margin:0; color:var(--text);
+}
+.container {
+  max-width:850px; margin:40px auto;
+  background:var(--card); padding:30px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+.header {
+  display:flex; justify-content:space-between;
+  align-items:center; border-bottom:2px solid #ccc;
+  padding-bottom:15px; margin-bottom:20px;
+}
+h1 {margin:0; color:var(--primary);}
+.controls button {
+  margin-left:6px; padding:7px 12px;
+  border:none; border-radius:6px;
+  background:var(--primary); color:#fff;
+  cursor:pointer;
+}
+section {margin-bottom:22px;}
+h2 {
+  color:var(--primary);
+  font-size:18px;
+  border-left:4px solid var(--primary);
+  padding-left:8px;
+}
+ul {padding-left:18px; margin:8px 0;}
+.skills {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:8px;
+}
+.skill-item {
+  background:#e5e7eb;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:14px;
+}
+.dark .skill-item {background:#334155;}
+footer {
+  border-top:2px solid #ccc;
+  padding-top:15px;
+  font-size:14px;
+}
+.rtl {direction:rtl; text-align:right;}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="cv">
+
+<div class="header">
+  <div>
+    <h1 id="name">Abdalmohsen Abdulmoeen Alsharif</h1>
+    <p id="dob">Born: May 14, 2000</p>
+  </div>
+  <div class="controls">
+    <button onclick="toggleLang()">AR / EN</button>
+    <button onclick="toggleDark()">🌙</button>
+    <button onclick="window.print()">PDF</button>
+  </div>
+</div>
+
+<section>
+  <h2 id="eduTitle">Education</h2>
+  <p id="eduText">
+    Bachelor’s Degree in Physical Education<br>
+    Specialization: Sports Training<br>
+    Saudi Arabia
+  </p>
+</section>
+
+<section>
+  <h2 id="langTitle">Language Training</h2>
+  <ul id="langText">
+    <li>English Language – Cape Town, South Africa</li>
+    <li>International House (IH)</li>
+    <li>Bayswater Institute</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="skillsTitle">Skills</h2>
+  <div class="skills" id="skillsText">
+    <div class="skill-item">Hajj Operations & Pilgrim Services</div>
+    <div class="skill-item">Logistics Coordination</div>
+    <div class="skill-item">Customer Service</div>
+    <div class="skill-item">Teamwork & Communication</div>
+    <div class="skill-item">Front Desk Operations</div>
+    <div class="skill-item">Physical Training & Fitness</div>
+    <div class="skill-item">Time Management</div>
+    <div class="skill-item">Working Under Pressure</div>
+  </div>
+</section>
+
+<section>
+  <h2 id="expTitle">Experience</h2>
+  <ul id="expText">
+    <li><strong>Hajj Operations Staff</strong> – Turkish & European Pilgrims Organization<br>
+        Hajj Seasons: 2017–2019, 2022–2025</li>
+    <li><strong>Physical Education Teacher</strong> – Abdulrahman Faqeeh Schools</li>
+    <li><strong>Hotel Receptionist</strong> – Seasonal (Hajj Period)</li>
+  </ul>
+</section>
+
+<footer>
+  <p id="contact">
+    📧 Alshereefmohsen@gmail.com<br>
+    📞 +966 557 489 89
+  </p>
+</footer>
+
+</div>
+
+<script>
+let ar=false;
+function toggleLang(){
+ const cv=document.getElementById("cv");
+ if(!ar){
+  cv.classList.add("rtl");
+  name.innerText="عبدالمحسن عبدالمعين الشريف";
+  dob.innerText="تاريخ الميلاد: 14 مايو 2000";
+  eduTitle.innerText="التعليم";
+  eduText.innerHTML="بكالوريوس تربية بدنية<br>تخصص تدريب رياضي<br>المملكة العربية السعودية";
+  langTitle.innerText="اللغة";
+  langText.innerHTML="<li>دراسة اللغة الإنجليزية – كيب تاون</li><li>IH</li><li>Bayswater</li>";
+  skillsTitle.innerText="المهارات";
+  skillsText.innerHTML=
+   "<div class='skill-item'>إدارة عمليات الحج</div>"+
+   "<div class='skill-item'>التنسيق اللوجستي</div>"+
+   "<div class='skill-item'>خدمة العملاء</div>"+
+   "<div class='skill-item'>العمل ضمن فريق</div>"+
+   "<div class='skill-item'>الاستقبال الفندقي</div>"+
+   "<div class='skill-item'>التدريب البدني واللياقة</div>"+
+   "<div class='skill-item'>إدارة الوقت</div>"+
+   "<div class='skill-item'>العمل تحت الضغط</div>";
+  expTitle.innerText="الخبرات";
+  expText.innerHTML=
+   "<li><strong>موظف عمليات الحج</strong> – منظمة الحجاج الأتراك والأوروبيين<br>2017–2019، 2022–2025</li>"+
+   "<li><strong>معلم تربية بدنية</strong> – مدارس عبدالرحمن فقيه</li>"+
+   "<li><strong>موظف استقبال فندقي</strong> – موسمي</li>";
+  contact.innerHTML="📧 Alshereefmohsen@gmail.com<br>📞 96655748989";
+  ar=true;
+ } else location.reload();
+}
+function toggleDark(){document.body.classList.toggle("dark");}
+</script>
+
+</body>
+</html>
+
